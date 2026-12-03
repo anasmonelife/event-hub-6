@@ -547,6 +547,7 @@ export type Database = {
           created_at: string
           id: string
           items: NonNullable<Json>
+          program_id: string | null
           reason: string | null
           return_amount: number
           return_number: string
@@ -558,6 +559,7 @@ export type Database = {
           created_at?: string
           id?: string
           items?: NonNullable<Json>
+          program_id?: string | null
           reason?: string | null
           return_amount?: number
           return_number: string
@@ -568,6 +570,7 @@ export type Database = {
           created_at?: string
           id?: string
           items?: NonNullable<Json>
+          program_id?: string | null
           reason?: string | null
           return_amount?: number
           return_number?: string
@@ -579,6 +582,13 @@ export type Database = {
             columns: ["bill_id"]
             isOneToOne: false
             referencedRelation: "billing_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_returns_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
             referencedColumns: ["id"]
           },
           {
@@ -702,6 +712,7 @@ export type Database = {
           message: string | null
           mobile: string | null
           name: string | null
+          program_id: string | null
           resolved_at: string | null
           status: string
         }
@@ -712,6 +723,7 @@ export type Database = {
           message?: string | null
           mobile?: string | null
           name?: string | null
+          program_id?: string | null
           resolved_at?: string | null
           status?: string
         }
@@ -721,10 +733,19 @@ export type Database = {
           message?: string | null
           mobile?: string | null
           name?: string | null
+          program_id?: string | null
           resolved_at?: string | null
           status?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "stall_enquiry_help_requests_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       stalls: {
         Row: {
