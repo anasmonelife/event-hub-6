@@ -94,6 +94,7 @@ export type Database = {
           customer_name: string | null
           id: string
           items: NonNullable<Json>
+          program_id: string | null
           receipt_number: string
           remarks: string | null
           serial_number: number | null
@@ -109,6 +110,7 @@ export type Database = {
           customer_name?: string | null
           id?: string
           items?: NonNullable<Json>
+          program_id?: string | null
           receipt_number: string
           remarks?: string | null
           serial_number?: number | null
@@ -123,6 +125,7 @@ export type Database = {
           customer_name?: string | null
           id?: string
           items?: NonNullable<Json>
+          program_id?: string | null
           receipt_number?: string
           remarks?: string | null
           serial_number?: number | null
@@ -132,6 +135,13 @@ export type Database = {
           total?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "billing_transactions_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "billing_transactions_stall_id_fkey"
             columns: ["stall_id"]
@@ -149,6 +159,7 @@ export type Database = {
           name: string
           panchayath_id: string | null
           place: string
+          program_id: string | null
           updated_at: string
           ward_id: string | null
         }
@@ -160,6 +171,7 @@ export type Database = {
           name: string
           panchayath_id?: string | null
           place: string
+          program_id?: string | null
           updated_at?: string
           ward_id?: string | null
         }
@@ -170,6 +182,7 @@ export type Database = {
           name?: string
           panchayath_id?: string | null
           place?: string
+          program_id?: string | null
           updated_at?: string
           ward_id?: string | null
         }
@@ -179,6 +192,13 @@ export type Database = {
             columns: ["panchayath_id"]
             isOneToOne: false
             referencedRelation: "panchayaths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_registrations_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
             referencedColumns: ["id"]
           },
           {
@@ -198,6 +218,7 @@ export type Database = {
           mobile: string
           name: string
           panchayath_id: string
+          program_id: string | null
           quantity: number
           status: string | null
           total_amount: number
@@ -211,6 +232,7 @@ export type Database = {
           mobile: string
           name: string
           panchayath_id: string
+          program_id?: string | null
           quantity?: number
           status?: string | null
           total_amount?: number
@@ -223,6 +245,7 @@ export type Database = {
           mobile?: string
           name?: string
           panchayath_id?: string
+          program_id?: string | null
           quantity?: number
           status?: string | null
           total_amount?: number
@@ -241,6 +264,13 @@ export type Database = {
             columns: ["panchayath_id"]
             isOneToOne: false
             referencedRelation: "panchayaths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "food_coupon_bookings_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
             referencedColumns: ["id"]
           },
         ]
@@ -306,6 +336,7 @@ export type Database = {
           margin_deducted: number | null
           narration: string | null
           payment_type: Database["public"]["Enums"]["payment_type"]
+          program_id: string | null
           stall_id: string | null
           total_billed: number | null
         }
@@ -317,6 +348,7 @@ export type Database = {
           margin_deducted?: number | null
           narration?: string | null
           payment_type: Database["public"]["Enums"]["payment_type"]
+          program_id?: string | null
           stall_id?: string | null
           total_billed?: number | null
         }
@@ -327,10 +359,18 @@ export type Database = {
           margin_deducted?: number | null
           narration?: string | null
           payment_type?: Database["public"]["Enums"]["payment_type"]
+          program_id?: string | null
           stall_id?: string | null
           total_billed?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "payments_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "payments_stall_id_fkey"
             columns: ["stall_id"]
@@ -394,6 +434,7 @@ export type Database = {
           id: string
           location_details: string | null
           name: string
+          panchayath_id: string | null
           start_time: string
           updated_at: string | null
           venue: string
@@ -407,6 +448,7 @@ export type Database = {
           id?: string
           location_details?: string | null
           name: string
+          panchayath_id?: string | null
           start_time: string
           updated_at?: string | null
           venue: string
@@ -419,11 +461,20 @@ export type Database = {
           id?: string
           location_details?: string | null
           name?: string
+          panchayath_id?: string | null
           start_time?: string
           updated_at?: string | null
           venue?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "programs_panchayath_id_fkey"
+            columns: ["panchayath_id"]
+            isOneToOne: false
+            referencedRelation: "panchayaths"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       registrations: {
         Row: {
@@ -434,6 +485,7 @@ export type Database = {
           mobile: string | null
           name: string
           panchayath_id: string | null
+          program_id: string | null
           receipt_number: string | null
           registration_type: Database["public"]["Enums"]["registration_type"]
           ward_id: string | null
@@ -447,6 +499,7 @@ export type Database = {
           mobile?: string | null
           name: string
           panchayath_id?: string | null
+          program_id?: string | null
           receipt_number?: string | null
           registration_type: Database["public"]["Enums"]["registration_type"]
           ward_id?: string | null
@@ -459,6 +512,7 @@ export type Database = {
           mobile?: string | null
           name?: string
           panchayath_id?: string | null
+          program_id?: string | null
           receipt_number?: string | null
           registration_type?: Database["public"]["Enums"]["registration_type"]
           ward_id?: string | null
@@ -469,6 +523,13 @@ export type Database = {
             columns: ["panchayath_id"]
             isOneToOne: false
             referencedRelation: "panchayaths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registrations_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
             referencedColumns: ["id"]
           },
           {
@@ -536,6 +597,7 @@ export type Database = {
           mobile: string
           name: string
           panchayath_id: string | null
+          program_id: string | null
           responses: NonNullable<Json>
           status: string | null
           updated_at: string
@@ -548,6 +610,7 @@ export type Database = {
           mobile: string
           name: string
           panchayath_id?: string | null
+          program_id?: string | null
           responses?: NonNullable<Json>
           status?: string | null
           updated_at?: string
@@ -559,6 +622,7 @@ export type Database = {
           mobile?: string
           name?: string
           panchayath_id?: string | null
+          program_id?: string | null
           responses?: NonNullable<Json>
           status?: string | null
           updated_at?: string
@@ -570,6 +634,13 @@ export type Database = {
             columns: ["panchayath_id"]
             isOneToOne: false
             referencedRelation: "panchayaths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stall_enquiries_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
             referencedColumns: ["id"]
           },
           {
@@ -666,6 +737,7 @@ export type Database = {
           mobile: string | null
           panchayath_id: string | null
           participant_name: string
+          program_id: string | null
           registration_fee: number | null
           updated_at: string | null
         }
@@ -680,6 +752,7 @@ export type Database = {
           mobile?: string | null
           panchayath_id?: string | null
           participant_name: string
+          program_id?: string | null
           registration_fee?: number | null
           updated_at?: string | null
         }
@@ -693,6 +766,7 @@ export type Database = {
           mobile?: string | null
           panchayath_id?: string | null
           participant_name?: string
+          program_id?: string | null
           registration_fee?: number | null
           updated_at?: string | null
         }
@@ -702,6 +776,13 @@ export type Database = {
             columns: ["panchayath_id"]
             isOneToOne: false
             referencedRelation: "panchayaths"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stalls_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
             referencedColumns: ["id"]
           },
         ]
@@ -796,6 +877,7 @@ export type Database = {
           id: string
           mobile: string | null
           name: string
+          program_id: string | null
           responsibilities: string | null
           role: Database["public"]["Enums"]["team_role"]
           shift_details: string | null
@@ -808,6 +890,7 @@ export type Database = {
           id?: string
           mobile?: string | null
           name: string
+          program_id?: string | null
           responsibilities?: string | null
           role?: Database["public"]["Enums"]["team_role"]
           shift_details?: string | null
@@ -819,12 +902,21 @@ export type Database = {
           id?: string
           mobile?: string | null
           name?: string
+          program_id?: string | null
           responsibilities?: string | null
           role?: Database["public"]["Enums"]["team_role"]
           shift_details?: string | null
           updated_at?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "team_members_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       wards: {
         Row: {
