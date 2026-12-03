@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_programs_panchayath_id ON public.programs(panchayath_id);
