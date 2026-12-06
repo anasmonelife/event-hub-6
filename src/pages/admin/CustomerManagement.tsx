@@ -24,6 +24,11 @@ interface CustomerRegistration {
   wards?: { ward_number: string; ward_name: string | null } | null;
 }
 
+type CustomerRegistrationUpdate = Pick<
+  CustomerRegistration,
+  "name" | "mobile" | "panchayath_id" | "ward_id" | "place"
+>;
+
 interface Panchayath {
   id: string;
   name: string;
@@ -89,7 +94,7 @@ export default function CustomerManagement() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async (data: { id: string; updates: Partial<CustomerRegistration> }) => {
+    mutationFn: async (data: { id: string; updates: CustomerRegistrationUpdate }) => {
       const { error } = await supabase
         .from("customer_registrations")
         .update(data.updates)

@@ -82,7 +82,7 @@ export default function ManageAdmins() {
 
   const updateAdmin = useMutation({
     mutationFn: async (data: { id: string; username: string; password?: string; role: AdminRole }) => {
-      const updateData: Record<string, unknown> = {
+      const updateData: { username: string; role: AdminRole; password_hash?: string } = {
         username: data.username,
         role: data.role,
       };
